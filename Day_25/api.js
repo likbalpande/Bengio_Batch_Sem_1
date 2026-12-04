@@ -1,9 +1,13 @@
 const URL = "https://dummyjson.com/products";
 
 async function getData() {
-    const res = await fetch(URL);
-    const data = await res.json();
-    renderUI(data);
+    try {
+        const res = await fetch(URL);
+        const data = await res.json();
+        renderUI(data);
+    } catch (err) {
+        alert("Something went wrong...");
+    }
 }
 
 getData();
